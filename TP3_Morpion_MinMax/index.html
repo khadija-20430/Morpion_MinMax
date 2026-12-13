@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morpion N×N — MinMax α-β</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= BARRE LATÉRALE ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="bx" d="M8 8l12 12M20 8L8 20"/><circle class="bo" cx="34" cy="14" r="7"/>
+        <circle class="bo" cx="14" cy="34" r="7"/><path class="bx" d="M28 28l12 12M40 28L28 40"/>
+      </svg>
+      <div>
+        <h1>Morpion N×N</h1>
+        <p>TP TPRO · TD4 exercice 6</p>
+      </div>
+    </div>
+
+    <section class="bloc">
+      <h2>1. Règles de la partie</h2>
+      <div class="presets" id="presets">
+        <button data-p="3,3">3×3 · aligner 3</button>
+        <button data-p="7,4" class="actif">7×7 · aligner 4</button>
+        <button data-p="10,5">10×10 · aligner 5</button>
+        <button data-p="15,5">15×15 · aligner 5</button>
+      </div>
+      <div class="champs">
+        <label>N (grille)<input type="number" id="inN" value="7" min="3" max="19"></label>
+        <label>M (alignement)<input type="number" id="inM" value="4" min="3" max="19"></label>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <h2>2. Joueurs</h2>
+      <div class="ligne-joueur">
+        <span class="gx">✕ X</span>
+        <div class="bascule" data-joueur="1"><button data-val="humain" class="actif">Vous</button><button data-val="ia">IA</button></div>
+      </div>
+      <div class="ligne-joueur">
+        <span class="go">◯ O</span>
+        <div class="bascule" data-joueur="-1"><button data-val="humain">Vous</button><button data-val="ia" class="actif">IA</button></div>
+      </div>
+      <p class="aide">X commence. Mettez « IA » des deux côtés pour regarder l'IA jouer contre elle-même.</p>
+    </section>
+
+    <section class="bloc">
+      <h2>3. Réglages de l'IA</h2>
+      <p class="sous-titre">Temps par coup (alarme)</p>
+      <div class="vitesse">
+        <input type="range" id="tmo" min="1" max="10" value="2">
+        <span id="valTmo"></span>
+      </div>
+      <p class="sous-titre">Profondeur maximale HMAX</p>
+      <div class="vitesse">
+        <input type="range" id="hmax" min="1" max="14" value="10">
+        <span id="valHmax"></span>
+      </div>
+    </section>
+
+    <button class="btn-lancer" id="btnNouvelle">
+      <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>
+      Nouvelle partie
+    </button>
+  </aside>
+
+  <!-- ================= ZONE PRINCIPALE ================= -->
+  <main class="centre">
+    <nav class="onglets">
+      <span class="onglet actif">Partie</span>
+      <span class="onglets-info">grille <b id="statNM">7×7</b> · aligner <b id="statM">4</b> · estimation actuelle (pour X) : <b id="statEstim">0</b></span>
+    </nav>
+
+    <section class="vue actif">
+      <div class="scene-morpion">
+        <div class="statut" id="statut"></div>
+        <div class="grille" id="grille"></div>
+      </div>
+      <div class="cartes-res">
+        <article class="carte-res" id="carteCoup"></article>
+        <article class="carte-res" id="carteIter"></article>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
